@@ -119,7 +119,7 @@ async function handleOnclickButton() {
       }),
     });
 
-    const data = await response.json();
+    const data = await res.json();
     alert(data.message);
   } catch (error) {
     alert(error);
