@@ -221,7 +221,8 @@ func (h *UserHandler) Login(c *echo.Context) error {
 		)
 	}
 
-	return c.JSON(http.StatusOK,
+	return c.JSON(
+    http.StatusOK,
 		struct {
 			Message string `json:"message"` // メッセージ
 		}{
