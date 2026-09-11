@@ -222,7 +222,7 @@ func (h *UserHandler) Login(c *echo.Context) error {
 	}
 
 	return c.JSON(
-    http.StatusOK,
+		http.StatusOK,
 		struct {
 			Message string `json:"message"` // メッセージ
 		}{
