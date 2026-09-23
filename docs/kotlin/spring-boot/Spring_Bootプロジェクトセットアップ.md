@@ -142,6 +142,9 @@ import jakarta.persistence.Entity
 import jakarta.persistence.Id
 import jakarta.persistence.Table
 
+/**
+ * usersテーブルのエンティティクラスです。
+ */
 @Table(name = "users")
 @Entity
 class Users(
@@ -198,10 +201,10 @@ interface UsersRepository : JpaRepository<Users, String> {
 ```kotlin
 package nob.example.easyapp.service
 
-import nob.example.easyapp.service.model.LoginInModel
-import nob.example.easyapp.service.model.LoginOutModel
 import nob.example.easyapp.service.model.GetUserInModel
 import nob.example.easyapp.service.model.GetUserOutModel
+import nob.example.easyapp.service.model.LoginInModel
+import nob.example.easyapp.service.model.LoginOutModel
 
 /**
  * 認証サービスのインターフェースです。
@@ -229,10 +232,10 @@ package nob.example.easyapp.service.impl
 
 import nob.example.easyapp.repository.UsersRepository
 import nob.example.easyapp.service.AuthService
-import nob.example.easyapp.service.model.LoginInModel
-import nob.example.easyapp.service.model.LoginOutModel
 import nob.example.easyapp.service.model.GetUserInModel
 import nob.example.easyapp.service.model.GetUserOutModel
+import nob.example.easyapp.service.model.LoginInModel
+import nob.example.easyapp.service.model.LoginOutModel
 import org.springframework.stereotype.Service
 
 /**
@@ -326,13 +329,13 @@ APIとしての外部契約を定義します。
 ```kotlin
 package nob.example.easyapp.controller
 
-import nob.example.easyapp.controller.model.LoginRequest
-import nob.example.easyapp.controller.model.LoginResponse
 import nob.example.easyapp.controller.model.GetUserRequest
 import nob.example.easyapp.controller.model.GetUserResponse
+import nob.example.easyapp.controller.model.LoginRequest
+import nob.example.easyapp.controller.model.LoginResponse
 import nob.example.easyapp.service.AuthService
-import nob.example.easyapp.service.model.LoginInModel
 import nob.example.easyapp.service.model.GetUserInModel
+import nob.example.easyapp.service.model.LoginInModel
 import org.springframework.web.bind.annotation.*
 
 /**
