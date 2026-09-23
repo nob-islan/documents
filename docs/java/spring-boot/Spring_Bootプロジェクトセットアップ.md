@@ -200,10 +200,10 @@ public interface UsersRepository extends JpaRepository<Users, String> {
 ```java
 package nob.example.easyapp.service;
 
-import nob.example.easyapp.service.model.LoginInModel;
-import nob.example.easyapp.service.model.LoginOutModel;
 import nob.example.easyapp.service.model.GetUserInModel;
 import nob.example.easyapp.service.model.GetUserOutModel;
+import nob.example.easyapp.service.model.LoginInModel;
+import nob.example.easyapp.service.model.LoginOutModel;
 
 /**
  * 認証サービスのインターフェースです。
@@ -246,10 +246,10 @@ import lombok.RequiredArgsConstructor;
 import nob.example.easyapp.domain.entity.Users;
 import nob.example.easyapp.repository.UsersRepository;
 import nob.example.easyapp.service.AuthService;
-import nob.example.easyapp.service.model.LoginInModel;
-import nob.example.easyapp.service.model.LoginOutModel;
 import nob.example.easyapp.service.model.GetUserInModel;
 import nob.example.easyapp.service.model.GetUserOutModel;
+import nob.example.easyapp.service.model.LoginInModel;
+import nob.example.easyapp.service.model.LoginOutModel;
 
 /**
  * AuthServiceの実装クラスです。
@@ -371,14 +371,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
-import nob.example.easyapp.controller.model.LoginRequest;
-import nob.example.easyapp.controller.model.LoginResponse;
 import nob.example.easyapp.controller.model.GetUserRequest;
 import nob.example.easyapp.controller.model.GetUserResponse;
+import nob.example.easyapp.controller.model.LoginRequest;
+import nob.example.easyapp.controller.model.LoginResponse;
 import nob.example.easyapp.service.AuthService;
-import nob.example.easyapp.service.model.LoginInModel;
 import nob.example.easyapp.service.model.GetUserInModel;
 import nob.example.easyapp.service.model.GetUserOutModel;
+import nob.example.easyapp.service.model.LoginInModel;
 
 /**
  * 認証コントローラーです。
