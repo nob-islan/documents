@@ -58,14 +58,14 @@ import io.swagger.v3.oas.annotations.media.Schema
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import io.swagger.v3.oas.annotations.responses.ApiResponses
 import io.swagger.v3.oas.annotations.tags.Tag
-import nob.example.easyapp.controller.model.LoginRequest
-import nob.example.easyapp.controller.model.LoginResponse
 import nob.example.easyapp.controller.model.GetUserRequest
 import nob.example.easyapp.controller.model.GetUserResponse
+import nob.example.easyapp.controller.model.LoginRequest
+import nob.example.easyapp.controller.model.LoginResponse
 import nob.example.easyapp.handler.SampleExceptionHandler
 import nob.example.easyapp.service.AuthService
-import nob.example.easyapp.service.model.LoginInModel
 import nob.example.easyapp.service.model.GetUserInModel
+import nob.example.easyapp.service.model.LoginInModel
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.web.bind.annotation.*
 
