@@ -1,4 +1,4 @@
-## Calicoインストール手順
+# Calicoインストール手順
 
 cf. https://docs.tigera.io/calico/latest/getting-started/kubernetes/self-managed-onprem/onpremises#install-calico
 
