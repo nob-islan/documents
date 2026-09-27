@@ -157,12 +157,6 @@ flannelのリソースが作成されることを確認します:
 kubectl wait --for condition=Ready pod --all -n kube-flannel
 ```
 
-ノードのステータスがReadyになっていれば完了です。
-
-```shell
-kubectl get nodes
-```
-
 ## ワーカーノード構築
 
 ### ノードをクラスターに参加させる
