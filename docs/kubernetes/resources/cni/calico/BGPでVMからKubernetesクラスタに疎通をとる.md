@@ -41,7 +41,7 @@ cf. https://docs.tigera.io/calico/latest/reference/resources/bgpconfig
 kubectl get pods -n kube-system | grep kube-apiserver
 ```
 
-```
+```shell
 # ServiceのCIDR確認
 kubectl -n kube-system get pod ${api-serverのPod名} -o jsonpath='{.spec.containers[0].command}' | jq . | grep service-cluster-ip-range
 ```
