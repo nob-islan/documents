@@ -140,14 +140,16 @@ sudo systemctl enable --now bird
 - セッションが確立しているかを確認します:
 
 ```shell
-sudo birdc show protocols | grep calico
+sudo birdc show protocols | grep worker
 ```
 
 ```
-$ sudo birdc show protocols | grep calico
-calico_node1 BGP        ---        up     13:43:29.873  Established
-calico_node2 BGP        ---        up     13:43:28.874  Established
+$ sudo birdc show protocols | grep worker
+worker_node1 BGP        ---        up     03:14:18.220  Established
+worker_node2 BGP        ---        up     03:14:18.557  Established
 ```
+
+この時点で、ServiceのCluster IPに対してVMから疎通をとることができます。
 
 #### DNS設定
 
