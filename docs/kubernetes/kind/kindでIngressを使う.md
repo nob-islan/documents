@@ -4,7 +4,7 @@ cf. https://kind.sigs.k8s.io/docs/user/ingress
 
 ## 手順
 
-サンプルとして、`/sample/greet`および`/sample/bye`エンドポイントを用意したアプリをデプロイすることを想定します。
+サンプルとして、`/api/v1/greet`および`/api/v1/bye`エンドポイントを用意したアプリをデプロイすることを想定します。
 
 ### クラスタ作成
 
