@@ -6,7 +6,7 @@ cf. https://docs.gitea.com/installation/install-with-docker-rootless
 
 ```shell
 mkdir -p volumes/gitea/{data,config}
-sudo chown 1000:1000 volumes/config/ volumes/data/
+sudo chown 1000:1000 volumes/gitea/config/ volumes/gitea/data/
 ```
 
 - 下記で`docker-compose.yaml`を作成します:
