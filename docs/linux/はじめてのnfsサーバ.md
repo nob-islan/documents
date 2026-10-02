@@ -46,11 +46,11 @@ sudo apt install nfs-common
 - マウント向けディレクトリを作成します:
 
 ```shell
-sudo mkdir -p /mnt/nfs/data
+sudo mkdir -p /mnt/nfs/data/share
 ```
 
 - マウントを設定します:
 
 ```shell
-sudo mount -t nfs {server IP}:/data/share /mnt/nfs/data
+sudo mount -t nfs {server IP}:/data/share /mnt/nfs/data/share
 ```
