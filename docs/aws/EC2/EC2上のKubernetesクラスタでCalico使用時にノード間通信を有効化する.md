@@ -1,4 +1,4 @@
-# EC2上のKubernetesクラスタでノード間通信を有効化する
+# EC2上のKubernetesクラスタでCalico使用時にノード間通信を有効化する
 
 cf.
 
