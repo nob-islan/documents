@@ -12,7 +12,7 @@ KubernetesのCNIをCalicoで実装した上で、BGPを使ってクラスタ外�
 
 cf. https://docs.tigera.io/calico/latest/networking/configuring/bgp
 
-- `bpg-peer.yaml`を下記で作成します:
+- `bgp-peer.yaml`を下記で作成します:
 
 ```yaml
 apiVersion: projectcalico.org/v3
@@ -25,7 +25,7 @@ spec:
 ```
 
 ```shell
-kubectl create -f bpg-peer.yaml
+kubectl create -f bgp-peer.yaml
 ```
 
 #### Service CIDRをCalicoからBGPで広告
