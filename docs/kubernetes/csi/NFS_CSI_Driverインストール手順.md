@@ -4,6 +4,10 @@
 
 ## 手順
 
+### 事前準備
+
+NFSサーバについて、マウント設定に`no_root_squash`が必要なので注意してください。
+
 ### インストール
 
 cf. https://github.com/kubernetes-csi/csi-driver-nfs/blob/master/docs/install-nfs-csi-driver.md
