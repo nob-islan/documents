@@ -12,5 +12,8 @@
   },
   "overrides": {
     "katex": "^0.18.2"
+  },
+  "dependencies": {
+    "sprintf-js": "^1.1.3"
   }
 }
