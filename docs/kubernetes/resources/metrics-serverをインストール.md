@@ -18,7 +18,7 @@ kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/late
 kubectl get deploy metrics-server -n kube-system
 ```
 
-- `metrics-server`のマニフェストをeditし、`spec.template.spec.containers[0].args`に`--kubelet-insecure-tls`を追加します:
+- `metrics-server`のマニフェストをeditし、`spec.template.spec.containers[0].args`に`--kubelet-insecure-tls`を追加します（kubeletの証明書が自己証明書の場合などに必要、例えばkubeadmのデフォルト構成なら必要となります）:
 
 ```shell
 kubectl edit deployment metrics-server -n kube-system
