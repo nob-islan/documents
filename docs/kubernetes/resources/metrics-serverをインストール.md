@@ -1,4 +1,4 @@
-# kindにmetrics-serverをインストール
+# metrics-serverをインストール
 
 HorizontalPodAutoscalerやVerticalPodAutoscalerリソースを使うための[metrics-server](https://github.com/kubernetes-sigs/metrics-server)をkindにインストールします。
 
