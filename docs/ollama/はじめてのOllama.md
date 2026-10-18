@@ -43,3 +43,7 @@ VSCodeで[Cline](https://github.com/cline/cline)を使った際のメモです�
 ## Claude Codeを使う
 
 cf. https://docs.ollama.com/integrations/claude-code
+
+### モデルについて
+
+- [qwen3.5:9b](https://ollama.com/library/qwen3.5:9b): ワークスペースの探索やコード生成の実績あり。初回以外は気になるほど遅くはありませんでした。
