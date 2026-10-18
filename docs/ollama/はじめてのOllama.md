@@ -31,6 +31,15 @@ ollama pull llama3
 ollama run llama3
 ```
 
+## Clineを使う
+
+VSCodeで[Cline](https://github.com/cline/cline)を使った際のメモです。
+
+### モデルについて
+
+- [qwen3:8b](https://ollama.com/library/qwen3:8b): 速くはありませんが、ワークスペースの探索やファイルの編集などを安定して行なってくれます。
+- [qwen2.5-coder:7b](https://ollama.com/library/qwen2.5-coder:7b): レスポンスは早めですがコマンド実行やファイル編集などに弱いようで、コードの内容確認などに用途が限られそうです。
+
 ## Claude Codeを使う
 
 cf. https://docs.ollama.com/integrations/claude-code
