@@ -6,17 +6,17 @@
 
 ### Dev container
 
-<DocCard href="./dev-container/examples/go環境サンプル" title="Go環境サンプル" />
+<DocCard href="./devcontainer/examples/go環境サンプル" title="Go環境サンプル" />
 
-<DocCard href="./dev-container/examples/kindサンプル" title="Kindサンプル" />
+<DocCard href="./devcontainer/examples/kindサンプル" title="Kindサンプル" />
 
-<DocCard href="./dev-container/examples/java環境サンプル" title="Java環境サンプル" />
+<DocCard href="./devcontainer/examples/java環境サンプル" title="Java環境サンプル" />
 
-<DocCard href="./dev-container/examples/kotlin環境サンプル" title="Kotlin環境サンプル" />
+<DocCard href="./devcontainer/examples/kotlin環境サンプル" title="Kotlin環境サンプル" />
 
-<DocCard href="./dev-container/examples/react環境サンプル" title="React環境サンプル" />
+<DocCard href="./devcontainer/examples/react環境サンプル" title="React環境サンプル" />
 
-<DocCard href="./dev-container/examples/kubebuilder環境サンプル" title="Kubebuilder環境サンプル" />
+<DocCard href="./devcontainer/examples/kubebuilder環境サンプル" title="Kubebuilder環境サンプル" />
 
 ### Docker
 
