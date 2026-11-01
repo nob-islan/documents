@@ -30,7 +30,7 @@ kapitsa serve --model 9b --host 0.0.0.0 --api-key local-secret
   - API Provider: OpenAI Compatible
   - Base URL: http://{kapitsaサーバのIP}:8000/v1
   - OpenAI Compatible API Key: local-setcet
-  - Model ID: 9b
+  - Model ID: qwen3.5-9b（出てこない場合は手動で9bと入力）
 
 ### Claude Code
 
