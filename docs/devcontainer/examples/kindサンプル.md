@@ -27,7 +27,8 @@
         },
         "vs-kubernetes": {
           "disable-linters": ["resource-limits"]
-        }
+        },
+        "vs-kubernetes.crd-code-completion": "disabled"
       },
       "extensions": [
         "ms-kubernetes-tools.vscode-kubernetes-tools",
