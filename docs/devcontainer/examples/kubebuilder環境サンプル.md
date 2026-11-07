@@ -31,7 +31,8 @@
         },
         "vs-kubernetes": {
           "disable-linters": ["resource-limits"]
-        }
+        },
+        "vs-kubernetes.crd-code-completion": "disabled"
       },
       "extensions": [
         "golang.go",

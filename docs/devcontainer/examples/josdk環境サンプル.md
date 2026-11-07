@@ -44,7 +44,8 @@ cf. https://javaoperatorsdk.io/
         },
         "vs-kubernetes": {
           "disable-linters": ["resource-limits"]
-        }
+        },
+        "vs-kubernetes.crd-code-completion": "disabled"
       },
       "extensions": [
         "vscjava.vscode-java-pack",
