@@ -3,7 +3,7 @@
     "mermaid": "^10.8.0",
     "vitepress": "^2.0.0-alpha.17",
     "vitepress-mermaid-plugin": "^3.0.0",
-    "vitepress-sidebar": "^1.40.0"
+    "vitepress-sidebar": "^1.41.0"
   },
   "scripts": {
     "docs:dev": "vitepress dev",
@@ -12,6 +12,12 @@
   },
   "overrides": {
     "katex": "^0.18.2",
-    "argparse": "^2.0.1"
+    "argparse": "^2.0.1",
+    "vitepress-sidebar": {
+      "glob": "^14.0.2"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
   }
 }
