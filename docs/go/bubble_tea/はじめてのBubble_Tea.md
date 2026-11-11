@@ -45,12 +45,6 @@ func initialModel() model {
 		selected: make(map[int]struct{}),
 	}
 }
-
-// ターミナルの外観を変えるなど、起動時のイベント
-func (m model) Init() tea.Cmd {
-	// Just return `nil`, which means "no I/O right now, please."
-	return nil
-}
 ```
 
 ### View
@@ -152,6 +146,23 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	// Return the updated model to the Bubble Tea runtime for processing.
 	// Note that we're not returning a command.
 	return m, nil
+}
+```
+
+### bootstrap
+
+ターミナルの外観変更など、起動時の設定を定義します。
+
+- `bootstrap.go`
+
+```go
+package main
+
+import tea "charm.land/bubbletea/v2"
+
+func (m model) Init() tea.Cmd {
+	// Just return `nil`, which means "no I/O right now, please."
+	return nil
 }
 ```
 
