@@ -24,8 +24,6 @@ go get charm.land/bubbletea/v2
 ```go
 package main
 
-import tea "charm.land/bubbletea/v2"
-
 // 構造体の定義
 type model struct {
 	choices  []string         // items on the to-do list
