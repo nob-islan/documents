@@ -16,3 +16,19 @@ services:
     volumes:
       - ./volumes/oradata:/opt/oracle/oradata
 ```
+
+また、`Ctrl + L`での画面クリアなどのショートカットを使いたい場合は`rlwrap`のインストールが必要です:
+
+```Dockerfile
+FROM gvenzl/oracle-free:latest
+
+USER root
+
+RUN microdnf install -y oracle-epel-release-el8 \
+    && microdnf install -y rlwrap \
+    && microdnf clean all
+
+USER oracle
+
+RUN echo "alias sqlplus='rlwrap sqlplus'" >> ~/.bashrc
+```
