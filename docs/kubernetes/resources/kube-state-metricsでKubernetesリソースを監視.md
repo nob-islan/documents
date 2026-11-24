@@ -4,13 +4,13 @@
 
 ## インストール
 
-cf. https://kubernetes.github.io/kube-state-metrics/
+cf. https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-state-metrics
 
 - [helm](https://helm.sh/)でkube-state-metricsをインストールします:
 
 ```shell
-helm repo add kube-state-metrics https://kubernetes.github.io/kube-state-metrics
-helm install kube-state-metrics kube-state-metrics/kube-state-metrics
+helm repo add helm-charts https://prometheus-community.github.io/helm-charts
+helm install kube-state-metrics helm-charts/kube-state-metrics
 ```
 
 - Serviceが起動していることを確認します:
