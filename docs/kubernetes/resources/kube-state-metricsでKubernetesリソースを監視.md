@@ -32,3 +32,5 @@ curl {Kubernetes cluster IP}:30800/metrics
 ```
 
 参照できるメトリクス一覧については[公式ドキュメント](https://github.com/kubernetes/kube-state-metrics/tree/main/docs)を参照ください。
+
+Grafanaなどでメトリクスを可視化したい場合は、まずPrometheusにデータをpullしてもらう必要があります。`prometheus.yml`を書いてPrometheusを起動してください。
