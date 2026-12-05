@@ -19,8 +19,8 @@ sudo kubeadm init \
 - Tigera operatorおよびCRDをインストールします:
 
 ```shell
-export CALICO_VERSION=v3.32.2
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/${CALICO_VERSION}/manifests/operator-crds.yaml
+export CALICO_VERSION=v3.33.1
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/${CALICO_VERSION}/manifests/v3_projectcalico_org.yaml
 kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/${CALICO_VERSION}/manifests/tigera-operator.yaml
 ```
 
