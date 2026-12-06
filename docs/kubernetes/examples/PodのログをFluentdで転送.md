@@ -2,7 +2,10 @@
 
 Podのアプリケーションログを収集し、クラスタ外のFluentdサーバに転送するマニフェストのサンプルです。
 
-cf. https://github.com/fluent/fluentd-kubernetes-daemonset
+cf.
+
+- https://github.com/fluent/fluentd-kubernetes-daemonset
+- https://github.com/fluent-plugins-nursery/fluent-plugin-kubernetes_metadata_filter
 
 ## Fluentdサーバ
 
