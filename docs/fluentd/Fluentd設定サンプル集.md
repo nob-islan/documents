@@ -115,3 +115,18 @@ cf.
   </match>
 </label>
 ```
+
+## ログをjson形式にする
+
+デフォルトだとjsonの前に日付などのヘッダがつきますが、それを無くして純粋なjson形式でログを出力します:
+
+```ini
+  <match easyapp>
+    @type file
+    path /fluentd/log/easyapp
+
+    <format>
+      @type json
+    </format>
+  </match>
+```
