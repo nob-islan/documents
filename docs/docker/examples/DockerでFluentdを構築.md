@@ -38,13 +38,13 @@ services:
 - `fluent.conf`
 
 ```ini
-<match **>
-  @type stdout
-</match>
-
 <source>
   @type forward
   port 24224
   bind 0.0.0.0
 </source>
+
+<match **>
+  @type stdout
+</match>
 ```
