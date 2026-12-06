@@ -180,3 +180,13 @@ spec:
         - name: positions
           emptyDir: {}
 ```
+
+### Kind上での設定
+
+Kind上で上記転送を実装する場合、`host {Fluentdサーバ}`にはkindネットワークのGatewayを指定してください:
+
+```
+$ docker network inspect kind | jq .[].IPAM.Config[].Gateway
+"fc00:f853:ccd:e793::1"
+"172.19.0.1"
+```
