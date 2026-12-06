@@ -4,7 +4,7 @@ cf. https://www.fluentd.org/guides/recipes/docker-logging
 
 ## 設定
 
-### fluentd設定
+### Fluentd設定
 
 - `/etc/fluent/fluentd.conf`を下記で設定します:
 
@@ -20,7 +20,7 @@ cf. https://www.fluentd.org/guides/recipes/docker-logging
 </source>
 ```
 
-- fluentdを再起動します:
+- Fluentdを再起動します:
 
 ```shell
 sudo systemctl restart fluentd.service
