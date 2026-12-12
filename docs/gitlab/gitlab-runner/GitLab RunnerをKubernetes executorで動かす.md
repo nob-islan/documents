@@ -17,6 +17,9 @@ gitlabUrl: { GitLab URL }
 runnerToken: { GitLab Runner token }
 rbac:
   create: true
+serviceAccount:
+  create: true
+  name: gitlab-runner
 
 runners:
   config: |
