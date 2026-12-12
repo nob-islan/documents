@@ -18,7 +18,7 @@ cf.
 ### `Dockerfile`
 
 ```Dockerfile
-FROM golang:1.27
+FROM debian:stable-slim
 
 COPY ./main /main
 

@@ -7,7 +7,7 @@ GitLab Runnerを使ってGoアプリケーションのコンテナイメージ�
 ### `Dockerfile`
 
 ```Dockerfile
-FROM golang:1.27
+FROM debian:stable-slim
 
 # 後述のci.yamlから渡される環境変数
 ARG ARTIFACT_PATH
