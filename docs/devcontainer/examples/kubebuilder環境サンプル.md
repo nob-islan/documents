@@ -47,10 +47,10 @@
 ### `Dockerfile`
 
 ```Dockerfile
-FROM mcr.microsoft.com/devcontainers/go:1.26-bookworm
+FROM mcr.microsoft.com/devcontainers/go:1.27-trixie
 
 # Kubebuilderインストール
-RUN curl -L -o kubebuilder "https://github.com/kubernetes-sigs/kubebuilder/releases/download/v4.15.0/kubebuilder_linux_arm64"
+RUN curl -L -o kubebuilder "https://github.com/kubernetes-sigs/kubebuilder/releases/download/v4.16.0/kubebuilder_linux_arm64"
 RUN chmod +x ./kubebuilder
 RUN mv ./kubebuilder /usr/local/bin/kubebuilder
 ```

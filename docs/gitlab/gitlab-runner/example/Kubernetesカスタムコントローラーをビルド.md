@@ -31,7 +31,7 @@ variables:
 test:
   stage: test
   image:
-    name: golang:1.26
+    name: golang:1.27
   script:
     - go install gotest.tools/gotestsum@latest
     - make test
@@ -45,7 +45,7 @@ build_image:
   before_script:
     - mkdir -p ~/.docker
     - echo "{\"auths\":{\"$HARBOR_HOST\":{\"username\":\"$HARBOR_USERNAME\",\"password\":\"$HARBOR_PASSWORD\"}}}" > ~/.docker/config.json
-  script: # registry.insecure=trueを付与してHTTP通信を許可
+  script:
     - |
       buildctl-daemonless.sh build \
         --frontend dockerfile.v0 \
@@ -57,7 +57,7 @@ build_image:
 build_manifest:
   stage: build
   image:
-    name: alpine/k8s:1.36.4
+    name: alpine/k8s:1.37.3
   script:
     - cd ${CI_PROJECT_DIR}/config/manager && kustomize edit set image controller=${HARBOR_HOST}/${HARBOR_PROJECT}/${CONTROLLER}:$CI_COMMIT_TAG
     - cd ${CI_PROJECT_DIR} && mkdir deploy
