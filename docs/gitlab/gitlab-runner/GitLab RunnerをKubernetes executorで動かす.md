@@ -20,7 +20,6 @@ rbac:
 serviceAccount:
   create: true
   name: gitlab-runner
-
 runners:
   config: |
     [[runners]]
