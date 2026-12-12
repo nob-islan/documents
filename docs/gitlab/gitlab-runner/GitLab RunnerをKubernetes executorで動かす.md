@@ -28,6 +28,7 @@ runners:
         namespace = "gl-runner"
         image = "ubuntu:24.04"
         helper_image = "registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:arm64-latest"
+        
         [runners.kubernetes.build_container_security_context]
           [runners.kubernetes.build_container_security_context.app_armor_profile]
             type = "Unconfined"
