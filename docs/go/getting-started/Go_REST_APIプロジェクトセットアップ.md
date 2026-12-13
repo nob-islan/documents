@@ -75,8 +75,8 @@ GRANT ALL ON eadb.* TO eadbuser@'%' IDENTIFIED BY 'eadbpass';
     │   └── apperrors.go            # 汎用的なアプリエラー定義
     ├── application
     │   └── usecase
-    │       ├── params
-    │       │   └── user_params.go  # 業務処理の入力・出力モデル構造体
+    │       ├── param
+    │       │   └── user_param.go  # 業務処理の入力・出力モデル構造体
     │       └── user_usecase.go     # 業務処理のインターフェースおよび実装
     ├── bootstrap
     │   └── server.go               # 依存性の注入およびルーティング設定
@@ -335,7 +335,7 @@ package usecase
 import (
 	"context"
 	"easyapp/internal/apperrors"
-	"easyapp/internal/application/usecase/params"
+	"easyapp/internal/application/usecase/param"
 	"easyapp/internal/domain"
 	"errors"
 )
@@ -344,10 +344,10 @@ import (
 type UserUsecase interface {
 
 	// 認証処理を行います。
-	Login(ctx context.Context, in params.LoginInput) (params.LoginOutput, error)
+	Login(ctx context.Context, in param.LoginInput) (param.LoginOutput, error)
 
 	// ユーザ情報を取得します。
-	GetUser(ctx context.Context, in params.GetUserInput) (params.GetUserOutput, error)
+	GetUser(ctx context.Context, in param.GetUserInput) (param.GetUserOutput, error)
 }
 
 type userUsecase struct {
@@ -358,51 +358,51 @@ func NewUserUsecase(userRepository domain.UserRepository) UserUsecase {
 	return &userUsecase{userRepository: userRepository}
 }
 
-func (u *userUsecase) Login(ctx context.Context, in params.LoginInput) (params.LoginOutput, error) {
+func (u *userUsecase) Login(ctx context.Context, in param.LoginInput) (param.LoginOutput, error) {
 
 	name, err := domain.NewName(in.Name())
 	if err != nil {
-		return params.LoginOutput{}, apperrors.ErrInvalidInput
+		return param.LoginOutput{}, apperrors.ErrInvalidInput
 	}
 
 	user, err := u.userRepository.FindByName(ctx, name)
 	if err != nil {
 		if errors.Is(err, domain.ErrNoSuchUser) {
-			return params.LoginOutput{}, nil
+			return param.LoginOutput{}, nil
 		}
-		return params.LoginOutput{}, apperrors.ErrDatabaseOperation
+		return param.LoginOutput{}, apperrors.ErrDatabaseOperation
 	}
 
-	return params.NewLoginOutput(user.VerifyPassword(in.Password())), nil
+	return param.NewLoginOutput(user.VerifyPassword(in.Password())), nil
 }
 
-func (u *userUsecase) GetUser(ctx context.Context, in params.GetUserInput) (params.GetUserOutput, error) {
+func (u *userUsecase) GetUser(ctx context.Context, in param.GetUserInput) (param.GetUserOutput, error) {
 
 	name, err := domain.NewName(in.Name())
 	if err != nil {
-		return params.GetUserOutput{}, apperrors.ErrInvalidInput
+		return param.GetUserOutput{}, apperrors.ErrInvalidInput
 	}
 
 	user, err := u.userRepository.FindByName(ctx, name)
 	if err != nil {
 		if errors.Is(err, domain.ErrNoSuchUser) {
-			return params.GetUserOutput{}, nil
+			return param.GetUserOutput{}, nil
 		}
-		return params.GetUserOutput{}, apperrors.ErrDatabaseOperation
+		return param.GetUserOutput{}, apperrors.ErrDatabaseOperation
 	}
 
-	return params.NewGetUserOutput(user.Name().Value(), user.Age().Value()), nil
+	return param.NewGetUserOutput(user.Name().Value(), user.Age().Value()), nil
 }
 ```
 
-#### `internal/application/usecase/params/`
+#### `internal/application/usecase/param/`
 
 usecase向けの関数の入力・出力モデル構造体を定義します。
 
-- `user_params.go`
+- `user_param.go`
 
 ```go
-package params
+package param
 
 // 認証向けの入力モデルです。
 type LoginInput struct {
@@ -478,7 +478,7 @@ package handler
 
 import (
 	"easyapp/internal/application/usecase"
-	"easyapp/internal/application/usecase/params"
+	"easyapp/internal/application/usecase/param"
 	"easyapp/internal/presentation/handler/httperror"
 	"easyapp/internal/presentation/handler/model"
 	"encoding/json"
@@ -505,7 +505,7 @@ func (h *UserHandler) Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	out, err := h.userUsecase.Login(r.Context(), params.NewLoginInput(req.Name, req.Password))
+	out, err := h.userUsecase.Login(r.Context(), param.NewLoginInput(req.Name, req.Password))
 	if err != nil {
 		httpStatus, res := httperror.ToHttpErrorResponse(err)
 		w.Header().Set("Content-Type", "application/json")
@@ -524,7 +524,7 @@ func (h *UserHandler) GetUser(w http.ResponseWriter, r *http.Request) {
 
 	req := model.NewGetUserRequest(r)
 
-	out, err := h.userUsecase.GetUser(r.Context(), params.NewGetUserInput(req.Name))
+	out, err := h.userUsecase.GetUser(r.Context(), param.NewGetUserInput(req.Name))
 	if err != nil {
 		httpStatus, res := httperror.ToHttpErrorResponse(err)
 		w.Header().Set("Content-Type", "application/json")

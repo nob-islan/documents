@@ -10,7 +10,7 @@ GoでWebアプリケーションを開発する際のプロジェクトのパッ
 │   ├── apperrors          # 独自エラー定義
 │   ├── application        # アプリケーション層
 │   │   └── usecase        # 業務処理
-│   │       └── params     # 業務処理の入力・出力モデル
+│   │       └── param      # 業務処理の入力・出力モデル
 │   ├── bootstrap          # 依存性の注入およびルーティング
 │   ├── domain             # ドメイン構造体、ビジネスロジックおよびrepositoryインターフェース
 │   ├── infrastructure     # インフラストラクチャ層
@@ -47,7 +47,7 @@ swaggerなどのAPIドキュメント、およびそれを生成する関数を�
 
 業務処理を行う関数を格納するパッケージです。関数内に直接処理を実装するか、`domain`内の処理を呼び出す形で業務を実施します。
 
-#### `internal/application/usecase/params`
+#### `internal/application/usecase/param`
 
 業務処理の入力・出力モデルとなる構造体を格納するパッケージです。
 

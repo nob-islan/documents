@@ -109,7 +109,7 @@ package usecase
 
 import (
 	"context"
-	"easyapp/internal/application/usecase/params"
+	"easyapp/internal/application/usecase/param"
 	"easyapp/internal/domain"
 	"easyapp/internal/infrastructure"
 )
@@ -118,7 +118,7 @@ import (
 type UserUsecase interface {
 
 	// ユーザ情報を登録します。
-	Regist(ctx context.Context, in params.RegistInput) (params.RegistOutput, error)
+	Regist(ctx context.Context, in param.RegistInput) (param.RegistOutput, error)
 }
 
 type userUsecase struct {
@@ -136,7 +136,7 @@ func NewUserUsecase(
 	}
 }
 
-func (u *userUsecase) Regist(ctx context.Context, in params.RegistInput) (params.RegistOutput, error) {
+func (u *userUsecase) Regist(ctx context.Context, in param.RegistInput) (param.RegistOutput, error) {
 
 	// トランザクションを開始しつつ業務処理を実行
 	if err := u.txManager.WithTransaction(ctx, func(ctx context.Context) error {
@@ -148,10 +148,10 @@ func (u *userUsecase) Regist(ctx context.Context, in params.RegistInput) (params
 			}(),
 		)
 	}); err != nil {
-		return params.NewRegistOutput(false), err
+		return param.NewRegistOutput(false), err
 	}
 
-	return params.NewRegistOutput(true), nil
+	return param.NewRegistOutput(true), nil
 }
 ```
 
@@ -239,7 +239,7 @@ package usecase
 
 import (
 	"context"
-	"easyapp/internal/application/usecase/params"
+	"easyapp/internal/application/usecase/param"
 	"easyapp/internal/domain"
 	"errors"
 	"testing"
@@ -274,14 +274,14 @@ func TestRegistUser(t *testing.T) {
 
 	tests := []struct {
 		name                string                      // テストケース名
-		requestBody         params.RegistInput          // リクエストボディ
+		requestBody         param.RegistInput          // リクエストボディ
 		setupRepositoryMock func(m *mockUserRepository) // repositoryモック設定
-		expectedBody        params.RegistOutput         // 期待されるレスポンスボディ
+		expectedBody        param.RegistOutput         // 期待されるレスポンスボディ
 		expectedError       error                       // 期待されるエラー
 	}{
 		{
 			name:        "Success",
-			requestBody: params.NewRegistInput("nob", "passwd", 13),
+			requestBody: param.NewRegistInput("nob", "passwd", 13),
 			setupRepositoryMock: func(m *mockUserRepository) {
 				m.On(
 					"Save",
@@ -294,12 +294,12 @@ func TestRegistUser(t *testing.T) {
 					nil,
 				)
 			},
-			expectedBody:  params.NewRegistOutput(true),
+			expectedBody:  param.NewRegistOutput(true),
 			expectedError: nil,
 		},
 		{
 			name:        "RepositoryError",
-			requestBody: params.NewRegistInput("nob", "passwd", 13),
+			requestBody: param.NewRegistInput("nob", "passwd", 13),
 			setupRepositoryMock: func(m *mockUserRepository) {
 				m.On(
 					"Save",
@@ -312,7 +312,7 @@ func TestRegistUser(t *testing.T) {
 					errors.New("repository error"),
 				)
 			},
-			expectedBody:  params.NewRegistOutput(false),
+			expectedBody:  param.NewRegistOutput(false),
 			expectedError: errors.New("repository error"),
 		},
 	}

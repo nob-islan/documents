@@ -54,7 +54,7 @@ package handler
 
 import (
 	"easyapp/internal/application/usecase"
-	"easyapp/internal/application/usecase/params"
+	"easyapp/internal/application/usecase/param"
 	"easyapp/internal/presentation/handler/httperror"
 	"easyapp/internal/presentation/handler/model"
 	"net/http"
@@ -77,7 +77,7 @@ func (h *UserHandler) Login(c *echo.Context) error {
 		return c.JSON(httperror.ToHttpErrorResponse(err))
 	}
 
-	out, err := h.userUsecase.Login(c.Request().Context(), params.NewLoginInput(req.Name, req.Password))
+	out, err := h.userUsecase.Login(c.Request().Context(), param.NewLoginInput(req.Name, req.Password))
 	if err != nil {
 		return c.JSON(httperror.ToHttpErrorResponse(err))
 	}
@@ -89,7 +89,7 @@ func (h *UserHandler) GetUser(c *echo.Context) error {
 
 	req := model.NewGetUserRequest(c)
 
-	out, err := h.userUsecase.GetUser(c.Request().Context(), params.NewGetUserInput(req.Name))
+	out, err := h.userUsecase.GetUser(c.Request().Context(), param.NewGetUserInput(req.Name))
 	if err != nil {
 		return c.JSON(httperror.ToHttpErrorResponse(err))
 	}
