@@ -57,7 +57,7 @@ build_image:
 build_manifest:
   stage: build
   image:
-    name: alpine/k8s:1.37.3
+    name: alpine/k8s:1.37.4
   script:
     - cd ${CI_PROJECT_DIR}/config/manager && kustomize edit set image controller=${HARBOR_HOST}/${HARBOR_PROJECT}/${CONTROLLER}:$CI_COMMIT_TAG
     - cd ${CI_PROJECT_DIR} && mkdir deploy
