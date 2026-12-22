@@ -27,7 +27,7 @@ services:
 ansible
 
 [node]
-openssh-server
+testnode
 ```
 
 - `/etc/ansible/ansible.cfg`
