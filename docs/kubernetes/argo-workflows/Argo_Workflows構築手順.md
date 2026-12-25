@@ -6,7 +6,7 @@ cf. https://argo-workflows.readthedocs.io/en/latest/quick-start/
 
 ## 構築手順
 
-- Argo Workflowsのバージョンを指定します（see also; https://github.com/argoproj/argo-workflows）:
+- Argo Workflowsのバージョンを指定します（see also; https://github.com/argoproj/argo-workflows ）:
 
 ```shell
 ARGO_WORKFLOWS_VERSION="v4.0.6"
