@@ -24,7 +24,7 @@ kapitsa serve --model 9b --host 0.0.0.0 --api-key local-secret
 
 ## 使用例
 
-### Ollama
+### Cline
 
 - 下記で各種設定を入れます:
   - API Provider: OpenAI Compatible
