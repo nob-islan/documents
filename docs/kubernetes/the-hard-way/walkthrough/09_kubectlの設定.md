@@ -32,8 +32,8 @@ kubectl get nodes
 ```
 $ kubectl get nodes
 NAME       STATUS   ROLES    AGE   VERSION
-kube-w01   Ready    <none>   26s   v1.35.5
-kube-w02   Ready    <none>   23s   v1.35.5
+kube-w01   Ready    <none>   59s   v1.38.0
+kube-w02   Ready    <none>   51s   v1.38.0
 ```
 
 次: [Podネットワークの割り当て](./10_Podネットワークの割り当て.md)

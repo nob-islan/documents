@@ -71,19 +71,19 @@ ls -oh downloads
 ```
 
 ```
-$ ls -oh downloads
-total 489M
--rw-rw-r-- 1 nob 53M Sep  1  2025 cni-plugins-linux-amd64-v1.8.0.tgz
--rw-rw-r-- 1 nob 34M Jun 18 23:11 containerd-2.2.5-linux-amd64.tar.gz
--rw-rw-r-- 1 nob 19M Dec 10  2025 crictl-v1.35.0-linux-amd64.tar.gz
--rw-rw-r-- 1 nob 24M Jul  1 20:38 etcd-v3.6.13-linux-amd64.tar.gz
--rw-rw-r-- 1 nob 82M May 12 15:36 kube-apiserver
--rw-rw-r-- 1 nob 69M May 12 15:36 kube-controller-manager
--rw-rw-r-- 1 nob 42M May 12 15:36 kube-proxy
--rw-rw-r-- 1 nob 46M May 12 15:36 kube-scheduler
--rw-rw-r-- 1 nob 56M May 12 15:36 kubectl
--rw-rw-r-- 1 nob 56M May 12 15:36 kubelet
--rw-rw-r-- 1 nob 12M Jun 13 17:22 runc.amd64
+nob@jumpbox:~/work$ ls -oh downloads
+total 533M
+-rw-rw-r-- 1 nob  76M Nov  9 16:11 cni-plugins-linux-amd64-v1.10.0.tgz
+-rw-rw-r-- 1 nob  35M Dec 22 21:31 containerd-2.4.4-linux-amd64.tar.gz
+-rw-rw-r-- 1 nob  20M Dec 16 07:42 crictl-v1.38.0-linux-amd64.tar.gz
+-rw-rw-r-- 1 nob  23M Dec 16 00:37 etcd-v3.7.5-linux-amd64.tar.gz
+-rw-rw-r-- 1 nob  95M Dec 16 16:25 kube-apiserver
+-rw-rw-r-- 1 nob  78M Dec 16 16:25 kube-controller-manager
+-rw-rw-r-- 1 nob  38M Dec 16 16:25 kube-proxy
+-rw-rw-r-- 1 nob  49M Dec 16 16:25 kube-scheduler
+-rw-rw-r-- 1 nob  59M Dec 16 16:25 kubectl
+-rw-rw-r-- 1 nob  56M Dec 16 16:25 kubelet
+-rw-rw-r-- 1 nob 8.1M Dec 18 05:06 runc.amd64
 ```
 
 ダウンロードしたファイルを展開します。
@@ -123,8 +123,8 @@ kubectl version --client
 
 ```
 $ kubectl version --client
-Client Version: v1.35.5
-Kustomize Version: v5.7.1
+Client Version: v1.38.0
+Kustomize Version: v5.8.3
 ```
 
 次: [認証局の割り当ておよびTLS証明書の作成](./03_認証局の割り当てとTLS証明書の作成.md)
