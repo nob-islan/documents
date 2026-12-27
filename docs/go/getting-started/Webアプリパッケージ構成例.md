@@ -41,7 +41,7 @@ GoでWebアプリケーションを開発する際のプロジェクトのパッ
     ├── apperrors
     ├── bootstrap
     ├── domain
-    │   └── user
+    │   └── {business domain}
     │       ├── handler
     │       │   └── model
     │       ├── repository
