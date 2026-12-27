@@ -21,12 +21,11 @@ GoでWebアプリケーションを開発する際のプロジェクトのパッ
     │   ├── persistence    # データベース向け定義
     │   │   └── table      # テーブル定義に対応した構造体
     │   └── repository     # ドメイン操作の実装
-    ├── presentation       # プレゼンテーション層
-    │   ├── handler        # APIとしての外部契約
-    │   │   ├── httperror  # エラーレスポンス構造体およびハンドリング
-    │   │   └── model      # APIのリクエスト・レスポンス構造体
-    │   └── router         # httpリクエストのルーティング
-    └── validation         # リクエストのバリデーション初期化
+    └── presentation       # プレゼンテーション層
+        ├── handler        # APIとしての外部契約
+        │   ├── httperror  # エラーレスポンス構造体およびハンドリング
+        │   └── model      # APIのリクエスト・レスポンス構造体
+        └── router         # httpリクエストのルーティング
 ```
 
 ## ドメインベースの構成例
@@ -41,15 +40,15 @@ GoでWebアプリケーションを開発する際のプロジェクトのパッ
     ├── apperrors
     ├── bootstrap
     ├── domain
-    │   └── {business domain}
-    │       ├── handler
-    │       │   └── model
-    │       ├── repository
-    │       └── usecase
-    │           └── param
+        └── {business domain}
+            ├── handler
+                └── model
+            ├── repository
+            └── usecase
+                └── param
     ├── infrastructure
-    │   └── persistence
-    │       └── table
+        └── persistence
+            └── table
     └── presentation
         ├── httperror
         └── router
