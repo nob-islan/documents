@@ -8,7 +8,7 @@ cf. https://www.haproxy.com/documentation/haproxy-configuration-tutorials/
 services:
   haproxy:
     container_name: nob-haproxy
-    image: haproxytech/haproxy-alpine:3.0
+    image: haproxy:latest
     ports:
       - 80:80
     volumes:
@@ -24,7 +24,6 @@ global
   log 127.0.0.1 local1 notice
   user  haproxy
   group haproxy
-  chroot /var/empty
 
 defaults
   mode http
