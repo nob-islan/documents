@@ -40,15 +40,15 @@ GoでWebアプリケーションを開発する際のプロジェクトのパッ
     ├── apperrors
     ├── bootstrap
     ├── domain
-        └── {business domain}
-            ├── handler
-                └── model
-            ├── repository
-            └── usecase
-                └── param
+    │   └── {business domain}
+    │       ├── handler
+    │       │   └── model
+    │       ├── repository
+    │       └── usecase
+    │           └── param
     ├── infrastructure
-        └── persistence
-            └── table
+    │   └── persistence
+    │       └── table
     └── presentation
         ├── httperror
         └── router
