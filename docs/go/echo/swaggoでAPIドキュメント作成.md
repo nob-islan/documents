@@ -50,7 +50,7 @@ func NewServer() *echo.Echo {
 	// データベースに接続
 	db := infrastructure.ConnectDB()
 
-	router.SetUserHandlerRouting(e, handler.NewUserHandler(usecase.NewUserUsecase()))
+	router.SetUserHandlerRouting(e, handler.NewUserHandler(usecase.NewUserUseCase()))
 
 	return e
 }

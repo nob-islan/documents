@@ -63,11 +63,11 @@ import (
 )
 
 type UserHandler struct {
-	userUsecase usecase.UserUsecase
+	userUseCase usecase.UserUseCase
 }
 
-func NewUserHandler(userUsecase usecase.UserUsecase) UserHandler {
-	return UserHandler{userUsecase: userUsecase}
+func NewUserHandler(userUseCase usecase.UserUseCase) UserHandler {
+	return UserHandler{userUseCase: userUseCase}
 }
 
 func (h *UserHandler) Login(c *echo.Context) error {
@@ -77,7 +77,7 @@ func (h *UserHandler) Login(c *echo.Context) error {
 		return c.JSON(httperror.ToHttpErrorResponse(err))
 	}
 
-	out, err := h.userUsecase.Login(c.Request().Context(), param.NewLoginInput(req.Name, req.Password))
+	out, err := h.userUseCase.Login(c.Request().Context(), param.NewLoginInput(req.Name, req.Password))
 	if err != nil {
 		return c.JSON(httperror.ToHttpErrorResponse(err))
 	}
@@ -89,7 +89,7 @@ func (h *UserHandler) GetUser(c *echo.Context) error {
 
 	req := model.NewGetUserRequest(c)
 
-	out, err := h.userUsecase.GetUser(c.Request().Context(), param.NewGetUserInput(req.Name))
+	out, err := h.userUseCase.GetUser(c.Request().Context(), param.NewGetUserInput(req.Name))
 	if err != nil {
 		return c.JSON(httperror.ToHttpErrorResponse(err))
 	}
@@ -197,7 +197,7 @@ func NewServer() *echo.Echo {
 
 	e := echo.New()
 
-	router.SetUserHandlerRouting(e, handler.NewUserHandler(usecase.NewUserUsecase()))
+	router.SetUserHandlerRouting(e, handler.NewUserHandler(usecase.NewUserUseCase()))
 
 	return e
 }

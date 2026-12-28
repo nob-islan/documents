@@ -87,7 +87,7 @@ func NewServer() http.Handler {
 	router.SetUserHandlerRouting(
 		m,
 		handler.NewUserHandler(
-			usecase.NewUserUsecase(
+			usecase.NewUserUseCase(
 				repository.NewUserRepository(
 					db,
 				),
@@ -117,11 +117,11 @@ import (
 
 // 認証のhandlerです。
 type UserHandler struct {
-	userUsecase usecase.UserUsecase
+	userUseCase usecase.UserUseCase
 }
 
-func NewUserHandler(userUsecase usecase.UserUsecase) UserHandler {
-	return UserHandler{userUsecase: userUsecase}
+func NewUserHandler(userUseCase usecase.UserUseCase) UserHandler {
+	return UserHandler{userUseCase: userUseCase}
 }
 
 // @Summary 認証
@@ -146,7 +146,7 @@ func (h *UserHandler) Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	out, err := h.userUsecase.Login(r.Context(), param.NewLoginInput(req.Name, req.Password))
+	out, err := h.userUseCase.Login(r.Context(), param.NewLoginInput(req.Name, req.Password))
 	if err != nil {
 		httpStatus, res := httperror.ToHttpErrorResponse(err)
 		w.Header().Set("Content-Type", "application/json")
@@ -175,7 +175,7 @@ func (h *UserHandler) GetUser(w http.ResponseWriter, r *http.Request) {
 
 	req := model.NewGetUserRequest(r)
 
-	out, err := h.userUsecase.GetUser(r.Context(), param.NewGetUserInput(req.Name))
+	out, err := h.userUseCase.GetUser(r.Context(), param.NewGetUserInput(req.Name))
 	if err != nil {
 		httpStatus, res := httperror.ToHttpErrorResponse(err)
 		w.Header().Set("Content-Type", "application/json")
