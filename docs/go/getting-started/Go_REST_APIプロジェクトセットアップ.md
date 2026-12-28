@@ -599,7 +599,7 @@ func NewGetUserResponse(name string, age int) getUserResponse {
 }
 ```
 
-#### `internal/presentation/handler/httperror`
+#### `internal/presentation/handler/httperror/`
 
 業務処理層から返ってきたエラーをハンドリングし、エラーレスポンスを作成します。
 
