@@ -270,7 +270,6 @@ public class AuthServiceImpl implements AuthService {
         if (optUsers.isEmpty()) {
             return new LoginOutModel(false);
         }
-
         return new LoginOutModel(optUsers.get().getPassword().equals(inModel.password()));
     }
 
