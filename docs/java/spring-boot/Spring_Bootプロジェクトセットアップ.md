@@ -11,7 +11,7 @@ cf. https://docs.spring.io/initializr/docs/0.9.1/reference/html/#command-line
 ```shell
 curl https://start.spring.io/starter.zip \
   -d javaVersion=25 \
-  -d dependencies=web,lombok,data-jpa,mariadb \
+  -d dependencies=web,lombok,data-jpa,mysql \
   -d type=maven-project \
   -d language=java \
   -d name=easyapp \
@@ -39,7 +39,7 @@ unzip easyapp.zip && rm -rf easyapp.zip
 ```yaml
 services:
   eadb:
-    image: mariadb:latest
+    image: mysql:latest
     container_name: eadb
     ports:
       - 3306:3306
@@ -70,9 +70,9 @@ INSERT INTO eadb.users (
     , 13
 );
 
-CREATE USER eadbuser;
+CREATE USER eadbuser IDENTIFIED BY 'eadbpass';
 
-GRANT ALL ON eadb.* TO eadbuser@'%' IDENTIFIED BY 'eadbpass';
+GRANT ALL ON eadb.* TO eadbuser@'%';
 ```
 
 #### `src/main/resources/application.properties`
@@ -80,10 +80,10 @@ GRANT ALL ON eadb.* TO eadbuser@'%' IDENTIFIED BY 'eadbpass';
 ```shell
 spring.application.name=easyapp
 
-# MariaDBのドライバ設定
-spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+# MySQLのドライバ設定
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 # 接続用URL
-spring.datasource.url=jdbc:mariadb://localhost/eadb
+spring.datasource.url=jdbc:mysql://localhost/eadb
 # ユーザ名
 spring.datasource.username=eadbuser
 # パスワード

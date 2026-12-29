@@ -32,10 +32,10 @@ INSERT INTO users(
 ### `application.properties`
 
 ```shell
-#MariaDBのドライバ設定
-spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+#MySQLのドライバ設定
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 #接続用URL
-spring.datasource.url=jdbc:mariadb://localhost/eadb
+spring.datasource.url=jdbc:mysql://localhost/eadb
 #ユーザ名
 spring.datasource.username=root
 #パスワード
@@ -66,8 +66,8 @@ spring.datasource.password=password
 			<artifactId>spring-boot-starter-jdbc</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>org.mariadb.jdbc</groupId>
-			<artifactId>mariadb-java-client</artifactId>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
 		</dependency>
 ```
 

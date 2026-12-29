@@ -6,7 +6,7 @@ JpaRepositoryを利用してrepository層を実装したJavaアプリについ�
 services:
   db:
     container_name: db
-    image: mariadb:11.4.2
+    image: mysql:latest
     ports:
       - 3306:3306
     volumes:
@@ -14,7 +14,8 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=password
     healthcheck:
-      test: ["CMD", "mariadb", "-u", "root", "-ppassword", "edb", "-e", "SELECT 1"]
+      test:
+        ["CMD", "mysql", "-u", "root", "-ppassword", "edb", "-e", "SELECT 1"]
       start_period: 5s
       interval: 5s
       timeout: 5s

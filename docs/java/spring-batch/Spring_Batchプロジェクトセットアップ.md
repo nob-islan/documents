@@ -16,7 +16,7 @@ cf. https://docs.spring.io/initializr/docs/0.9.1/reference/html/#command-line
 ```shell
 curl https://start.spring.io/starter.zip \
   -d javaVersion=25 \
-  -d dependencies=batch,lombok,batch-jdbc,mariadb \
+  -d dependencies=batch,lombok,batch-jdbc,mysql \
   -d type=maven-project \
   -d language=java \
   -d name=easybatch \
@@ -44,7 +44,7 @@ unzip easybatch.zip && rm -rf easybatch.zip
 ```yaml
 services:
   ebdb:
-    image: mariadb:latest
+    image: mysql:latest
     container_name: ebdb
     ports:
       - 3306:3306
@@ -86,11 +86,14 @@ INSERT INTO ebdb.sign_up (
 );
 
 -- メタテーブル作成
--- https://spring.pleiades.io/spring-batch/reference/schema-appendix.html を参考にMariaDB向けに少し弄っています。
+-- https://spring.pleiades.io/spring-batch/reference/schema-appendix.html を参考にMySQL向けに少し弄っています。
 
-CREATE SEQUENCE ebdb.BATCH_STEP_EXECUTION_SEQ;
-CREATE SEQUENCE ebdb.BATCH_JOB_EXECUTION_SEQ;
-CREATE SEQUENCE ebdb.BATCH_JOB_SEQ;
+CREATE TABLE ebdb.BATCH_STEP_EXECUTION_SEQ (ID BIGINT NOT NULL) engine=InnoDB;
+INSERT INTO ebdb.BATCH_STEP_EXECUTION_SEQ values(0);
+CREATE TABLE ebdb.BATCH_JOB_EXECUTION_SEQ (ID BIGINT NOT NULL) engine=InnoDB;
+INSERT INTO ebdb.BATCH_JOB_EXECUTION_SEQ values(0);
+CREATE TABLE ebdb.BATCH_JOB_INSTANCE_SEQ (ID BIGINT NOT NULL) engine=InnoDB;
+INSERT INTO ebdb.BATCH_JOB_INSTANCE_SEQ values(0);
 
 CREATE TABLE ebdb.BATCH_JOB_INSTANCE  (
     JOB_INSTANCE_ID BIGINT  PRIMARY KEY ,
@@ -164,18 +167,18 @@ CREATE TABLE ebdb.BATCH_STEP_EXECUTION_CONTEXT  (
     references BATCH_STEP_EXECUTION(STEP_EXECUTION_ID)
 );
 
-CREATE USER ebdbuser;
+CREATE USER ebdbuser IDENTIFIED BY 'ebdbpass';
 
-GRANT ALL ON ebdb.* TO ebdbuser@'%' IDENTIFIED BY 'ebdbpass';
+GRANT ALL ON ebdb.* TO ebdbuser@'%';
 ```
 
 #### `src/main/resources/application.properties`
 
 ```shell
-# MariaDBのドライバ設定
-spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+# MySQLのドライバ設定
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 # 接続用URL
-spring.datasource.url=jdbc:mariadb://localhost/ebdb
+spring.datasource.url=jdbc:mysql://localhost/ebdb
 # ユーザ名
 spring.datasource.username=ebdbuser
 # パスワード
@@ -564,7 +567,7 @@ public class CustomerRegistConfig {
 下記コマンドで`customer`テーブルにデータが入っていることを確認できます。
 
 ```
-$ docker exec -it ebdb mariadb -u ebdbuser -p ebdb -e "SELECT * FROM customer;"
+$ docker exec -it ebdb mysql -u ebdbuser -p ebdb -e "SELECT * FROM customer;"
 Enter password:
 +----+------------+-----+
 | id | full_name  | age |

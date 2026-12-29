@@ -18,8 +18,8 @@ services:
       - KC_HOSTNAME=localhost
       - KC_BOOTSTRAP_ADMIN_USERNAME=admin
       - KC_BOOTSTRAP_ADMIN_PASSWORD=password
-      - KC_DB=mariadb
-      - KC_DB_URL=jdbc:mariadb://kdb/kdb
+      - KC_DB=mysql
+      - KC_DB_URL=jdbc:mysql://kdb/kdb
       - KC_DB_USERNAME=root
       - KC_DB_PASSWORD=password
       - KC_HTTP_ENABLED=true
@@ -32,7 +32,7 @@ services:
         restart: true
   kdb:
     container_name: kdb
-    image: mariadb:10.11
+    image: mysql:8.4
     ports:
       - 3306:3306
     volumes:
@@ -44,7 +44,7 @@ services:
       test:
         [
           "CMD-SHELL",
-          "mariadb -u root -p$${MYSQL_ROOT_PASSWORD} kdb -e 'show tables'",
+          "mysql -u root -p$${MYSQL_ROOT_PASSWORD} kdb -e 'show tables'",
         ]
       interval: 10s
       retries: 5

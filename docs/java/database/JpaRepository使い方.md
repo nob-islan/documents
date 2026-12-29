@@ -22,10 +22,10 @@ CREATE TABLE IF NOT EXISTS users(
 ```shell
 spring.application.name=easyapp
 
-#MariaDBのドライバ設定
-spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+#MySQLのドライバ設定
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 #接続用URL
-spring.datasource.url=jdbc:mariadb://localhost/eadb
+spring.datasource.url=jdbc:mysql://localhost/eadb
 #ユーザ名
 spring.datasource.username=root
 #パスワード
@@ -40,11 +40,11 @@ spring.datasource.password=password
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
-        <!-- MariaDB接続 -->
-        <dependency>
-            <groupId>org.mariadb.jdbc</groupId>
-            <artifactId>mariadb-java-client</artifactId>
-        </dependency>
+        <!-- MySQL接続 -->
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+		</dependency>
 ```
 
 ## 実装

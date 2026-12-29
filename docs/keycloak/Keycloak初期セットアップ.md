@@ -14,13 +14,13 @@ cf. https://www.keycloak.org/getting-started/getting-started-zip
 - Keycloakをダウンロードします:
 
 ```shell
-wget https://github.com/keycloak/keycloak/releases/download/26.5.0/keycloak-26.5.0.zip
+wget https://github.com/keycloak/keycloak/releases/download/26.8.4/keycloak-26.8.4.zip
 ```
 
 - zipファイルを解凍します:
 
 ```shell
-unzip keycloak-26.5.0.zip
+unzip keycloak-26.8.4.zip
 ```
 
 - `conf/keycloak.conf`を下記で作成します:
@@ -31,7 +31,7 @@ unzip keycloak-26.5.0.zip
 # Database
 
 # The database vendor.
-db=mariadb
+db=mysql
 
 # The username of the database user.
 db-username=root
@@ -40,7 +40,7 @@ db-username=root
 db-password=password
 
 # The full database JDBC URL. If not provided, a default URL is set based on the selected database vendor.
-db-url=jdbc:mariadb://localhost/kdb
+db-url=jdbc:mysql://localhost/kdb
 
 # Observability
 

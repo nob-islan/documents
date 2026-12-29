@@ -31,9 +31,9 @@ INSERT INTO eadb.users(
     , "This is a test data"
 );
 
-CREATE USER eadbuser;
+CREATE USER eadbuser IDENTIFIED BY 'eadbpass';
 
-GRANT ALL ON eadb.* TO eadbuser@'%' IDENTIFIED BY 'eadbpass';
+GRANT ALL ON eadb.* TO eadbuser@'%';
 ```
 
 ### ライブラリインストール

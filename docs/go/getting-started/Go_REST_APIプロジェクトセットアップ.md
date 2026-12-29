@@ -27,7 +27,7 @@ go get github.com/go-sql-driver/mysql
 ```yaml
 services:
   eadb:
-    image: mariadb:latest
+    image: mysql:latest
     container_name: eadb
     ports:
       - 3306:3306
@@ -58,9 +58,9 @@ INSERT INTO eadb.users (
     , 13
 );
 
-CREATE USER eadbuser;
+CREATE USER eadbuser IDENTIFIED BY 'eadbpass';
 
-GRANT ALL ON eadb.* TO eadbuser@'%' IDENTIFIED BY 'eadbpass';
+GRANT ALL ON eadb.* TO eadbuser@'%';
 ```
 
 ### パッケージ構成

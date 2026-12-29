@@ -11,7 +11,7 @@ cf. https://spring.io/guides/tutorials/spring-boot-kotlin
 ```shell
 curl https://start.spring.io/starter.zip \
   -d javaVersion=21 \
-  -d dependencies=web,data-jpa,mariadb \
+  -d dependencies=web,data-jpa,mysql \
   -d type=maven-project \
   -d language=kotlin \
   -d name=easyapp \
@@ -77,7 +77,7 @@ unzip easyapp.zip && rm -rf easyapp.zip
 ```yaml
 services:
   eadb:
-    image: mariadb:latest
+    image: mysql:latest
     container_name: eadb
     ports:
       - 3306:3306
@@ -108,9 +108,9 @@ INSERT INTO eadb.users (
     , 13
 );
 
-CREATE USER eadbuser;
+CREATE USER eadbuser IDENTIFIED BY 'eadbpass';
 
-GRANT ALL ON eadb.* TO eadbuser@'%' IDENTIFIED BY 'eadbpass';
+GRANT ALL ON eadb.* TO eadbuser@'%';
 ```
 
 #### `src/main/resources/application.properties`
@@ -118,10 +118,10 @@ GRANT ALL ON eadb.* TO eadbuser@'%' IDENTIFIED BY 'eadbpass';
 ```shell
 spring.application.name=easyapp
 
-# MariaDBのドライバ設定
-spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+# MySQLのドライバ設定
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 # 接続用URL
-spring.datasource.url=jdbc:mariadb://localhost/eadb
+spring.datasource.url=jdbc:mysql://localhost/eadb
 # ユーザ名
 spring.datasource.username=eadbuser
 # パスワード

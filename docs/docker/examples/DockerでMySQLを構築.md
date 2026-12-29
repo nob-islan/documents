@@ -1,4 +1,4 @@
-# DockerでMariaDBを構築
+# DockerでMySQLを構築
 
 ## 設定
 
@@ -9,8 +9,8 @@ DBサーバおよびGUIでDBを管理できる`adminer`を起動します。
 ```yaml
 services:
   db:
-    container_name: nob-mariadb
-    image: mariadb:latest
+    container_name: nob-mysql
+    image: mysql:latest
     ports:
       - 3306:3306
     volumes:
@@ -20,9 +20,9 @@ services:
       # - MYSQL_ALLOW_EMPTY_PASSWORD=true # 空パスワードを許容する
   adminer:
     container_name: nob-adminer
-    image: adminer
+    image: adminer:latest
     ports:
-      - 8081:8080
+      - 8080:8080
 ```
 
 ### `volumes/initdb.d/create_db.sql`
@@ -41,7 +41,7 @@ CREATE TABLE eadb.users (
 );
 
 -- ユーザ作成
-CREATE USER eadbuser;
+CREATE USER eadbuser IDENTIFIED BY 'eadbpass';
 -- テーブルへの権限付与
-GRANT ALL ON eadb.* TO eadbuser@'%' IDENTIFIED BY 'eadbpass';
+GRANT ALL ON eadb.* TO eadbuser@'%';
 ```
