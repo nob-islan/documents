@@ -37,7 +37,7 @@
 ### `Dockerfile`
 
 ```Dockerfile
-FROM "mcr.microsoft.com/devcontainers/typescript-node:24-bookworm"
+FROM mcr.microsoft.com/devcontainers/typescript-node:24-bookworm
 
 RUN apt update && apt -y install \
     xvfb \
